@@ -1,0 +1,10 @@
+{
+  "name": "hecticArithmetic-Editor",
+  "references": [
+    "hecticArithmetic"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": []
+}
