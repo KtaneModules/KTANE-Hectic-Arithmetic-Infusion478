@@ -56,8 +56,8 @@ public class HecticArithmetic : MonoBehaviour {
             switch (i) {
                case 0:
                   if (usedNumbers[0] + usedNumbers[1] > 999) {
-                     Debug.LogFormat("[Hectic Arithmetic #{0}] Strike! {1} + {2} would yield a number greater than 999.", ModuleId, usedNumbers[0], usedNumbers[1]);
-                     GetComponent<KMBombModule>().HandleStrike();
+                     Debug.LogFormat("[Hectic Arithmetic #{0}] Calculation denied; {1} + {2} would yield a number greater than 999.", ModuleId, usedNumbers[0], usedNumbers[1]);
+                     Audio.PlaySoundAtTransform("no", transform);
                      return;
                   }
                   selectedNumbers[latestNumber + 1] = usedNumbers[0] + usedNumbers[1];
@@ -70,8 +70,8 @@ public class HecticArithmetic : MonoBehaviour {
                   break;
                case 1:
                   if (usedNumbers[0] - usedNumbers[1] < 0) {
-                     Debug.LogFormat("[Hectic Arithmetic #{0}] Strike! {1} − {2} would yield a negative number.", ModuleId, usedNumbers[0], usedNumbers[1]);
-                     GetComponent<KMBombModule>().HandleStrike();
+                     Debug.LogFormat("[Hectic Arithmetic #{0}] Calculation denied; {1} − {2} would yield a negative number.", ModuleId, usedNumbers[0], usedNumbers[1]);
+                     Audio.PlaySoundAtTransform("no", transform);
                      return;
                   }
                   selectedNumbers[latestNumber + 1] = usedNumbers[0] - usedNumbers[1];
@@ -84,8 +84,8 @@ public class HecticArithmetic : MonoBehaviour {
                   break;
                case 2:
                   if (usedNumbers[0] * usedNumbers[1] > 999) {
-                     Debug.LogFormat("[Hectic Arithmetic #{0}] Strike! {1} × {2} would yield a number greater than 999.", ModuleId, usedNumbers[0], usedNumbers[1]);
-                     GetComponent<KMBombModule>().HandleStrike();
+                     Debug.LogFormat("[Hectic Arithmetic #{0}] Calculation denied; {1} × {2} would yield a number greater than 999.", ModuleId, usedNumbers[0], usedNumbers[1]);
+                     Audio.PlaySoundAtTransform("no", transform);
                      return;
                   }
                   selectedNumbers[latestNumber + 1] = usedNumbers[0] * usedNumbers[1];
@@ -98,8 +98,8 @@ public class HecticArithmetic : MonoBehaviour {
                   break;
                case 3:
                   if (usedNumbers[0] % usedNumbers[1] != 0) {
-                     Debug.LogFormat("[Hectic Arithmetic #{0}] Strike! {1} ÷ {2} would yield a non-integer.", ModuleId, usedNumbers[0], usedNumbers[1]);
-                     GetComponent<KMBombModule>().HandleStrike();
+                     Debug.LogFormat("[Hectic Arithmetic #{0}] Calculation denied; {1} ÷ {2} would yield a non-integer.", ModuleId, usedNumbers[0], usedNumbers[1]);
+                     Audio.PlaySoundAtTransform("no", transform);
                      return;
                   }
                   selectedNumbers[latestNumber + 1] = usedNumbers[0] / usedNumbers[1];
