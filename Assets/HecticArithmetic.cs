@@ -172,7 +172,6 @@ public class HecticArithmetic : MonoBehaviour {
 
    void Strike() {
       GetComponent<KMBombModule>().HandleStrike();
-      Generate();
    }
 
    void StartClock() {
@@ -220,8 +219,12 @@ public class HecticArithmetic : MonoBehaviour {
       inputAllowed = true;
       yield return new WaitForSeconds(30f);
       if (!ModuleSolved) {
-         Debug.LogFormat("[Hectic Arithmetic #{0}] Strike! You have run out of time.", ModuleId);
-         Strike();
+         if (equationsDone > 0) {
+            Strike();
+            Debug.LogFormat("[Hectic Arithmetic #{0}] Strike! You have run out of time.", ModuleId);
+         } else
+            Debug.LogFormat("[Hectic Arithmetic #{0}] You have run out of time, but you did not press anything.", ModuleId);
+         Generate();
          clockAnimation.SetBool("restart", true);
          clockOn = false;
          inputAllowed = false;
@@ -286,7 +289,7 @@ public class HecticArithmetic : MonoBehaviour {
          }
          for (int i = 0; i < 5; i++) {
             operators[usedOperators[i]].OnInteract();
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.5f);
          }
       } else {
          if (clockOn) {
